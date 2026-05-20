@@ -1,0 +1,717 @@
+/* ===========================
+   기본 초기화 및 전체 레이아웃
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', '맑은 고딕', sans-serif;
+  background: linear-gradient(135deg, #e0f4ff 0%, #d4f5e2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 16px 40px;
+  color: #2c4a6e;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===========================
+   헤더
+=========================== */
+
+.header {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #1a3a5c;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #4a7c9e;
+}
+
+/* ===========================
+   카드 공통
+=========================== */
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 20px rgba(44, 74, 110, 0.10);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(44, 74, 110, 0.15);
+}
+
+/* ===========================
+   완료 횟수 카드
+=========================== */
+
+.count-card {
+  text-align: center;
+  background: linear-gradient(135deg, #3b82d4 0%, #2e9e6b 100%);
+  color: white;
+}
+
+.count-label {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.count-number {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.count-unit {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* ===========================
+   미션 카드
+=========================== */
+
+.mission-card {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #c8e6f7;
+}
+
+.mission-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1a3a5c;
+  line-height: 1.6;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   버튼
+=========================== */
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82d4, #2563ae);
+  color: white;
+  box-shadow: 0 4px 14px rgba(59, 130, 212, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2d74c7, #1e56a0);
+  box-shadow: 0 6px 18px rgba(59, 130, 212, 0.5);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #2ecc82, #1fa065);
+  color: white;
+  box-shadow: 0 4px 14px rgba(46, 204, 130, 0.4);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #27b874, #1a8f59);
+  box-shadow: 0 6px 18px rgba(46, 204, 130, 0.5);
+}
+
+/* ===========================
+   축하 메시지
+=========================== */
+
+.celebrate {
+  text-align: center;
+  padding: 16px;
+  background: #fff9e6;
+  border: 2px solid #ffd84d;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #7a5800;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ===========================
+   업적 카드
+=========================== */
+
+.achievement-card {
+  /* hover 효과는 카드 공통에서 이미 적용됨 */
+}
+
+/* 업적 카드 상단: 제목 + 진행도 */
+.achievement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.achievement-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a3a5c;
+}
+
+/* "3 / 8" 진행도 뱃지 */
+.achievement-progress {
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82d4, #2e9e6b);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* 업적 아이템 목록 (ul) */
+.achievement-list {
+  list-style: none; /* 기본 점(•) 제거 */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 업적 아이템 하나 (li) */
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  transition: transform 0.2s ease;
+}
+
+/* 달성한 업적: 밝은 배경 */
+.achievement-item.unlocked {
+  background: linear-gradient(135deg, #edf7ff, #e8faf2);
+  border: 1.5px solid #a8d8f0;
+}
+
+/* 아직 달성 못한 업적: 회색 처리 */
+.achievement-item.locked {
+  background: #f4f6f8;
+  border: 1.5px solid #dce3ea;
+  opacity: 0.55; /* 흐리게 표시 */
+}
+
+/* 업적 이모지 아이콘 */
+.ach-icon {
+  font-size: 1.6rem;
+  width: 36px;
+  text-align: center;
+  flex-shrink: 0; /* 아이콘이 찌그러지지 않도록 */
+}
+
+/* 업적 텍스트 영역 */
+.ach-info {
+  flex: 1; /* 남은 공간을 모두 차지 */
+}
+
+/* 업적 이름 */
+.ach-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a3a5c;
+  margin-bottom: 2px;
+}
+
+/* 업적 설명 */
+.ach-desc {
+  font-size: 0.78rem;
+  color: #5a7fa0;
+}
+
+/* 달성 / 미달성 뱃지 (✔ or 🔒) */
+.ach-badge {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* 달성한 업적 이름 색상을 좀 더 강조 */
+.achievement-item.unlocked .ach-name {
+  color: #1a6e44;
+}
+
+/* 달성한 업적 설명 색상 */
+.achievement-item.unlocked .ach-desc {
+  color: #2a7a55;
+}
+
+/* 새로 달성된 업적 아이템에 잠깐 반짝이는 효과 */
+.achievement-item.unlocked {
+  animation: achieveGlow 0.6s ease;
+}
+
+@keyframes achieveGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(46, 158, 107, 0); }
+  40%  { box-shadow: 0 0 0 6px rgba(46, 158, 107, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 158, 107, 0); }
+}
+
+/* ===========================
+   업적 해제 토스트 알림
+   (화면 상단에서 슬라이드 다운)
+=========================== */
+
+.achievement-toast {
+  position: fixed;        /* 스크롤해도 위치 고정 */
+  top: -100px;            /* 처음엔 화면 위로 숨김 */
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #1e56a0, #1a6e44);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  z-index: 9999;          /* 다른 요소 위에 표시 */
+  min-width: 220px;
+  max-width: 340px;
+  /* 슬라이드 애니메이션 준비 */
+  transition: top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* .show 클래스가 붙으면 화면 안으로 내려옴 */
+.achievement-toast.show {
+  top: 20px;
+}
+
+/* 토스트 안의 이모지 */
+.toast-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+/* "업적 해제!" 라벨 */
+.toast-title {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* 업적 이름 */
+.toast-name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* ===========================
+   운동별 기록 표 카드
+=========================== */
+
+/* 카드 상단: 제목 + 총 횟수 */
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.stats-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a3a5c;
+}
+
+/* "총 N회" 뱃지 */
+.stats-total {
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82d4, #2e9e6b);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* 테이블이 넘칠 때 가로 스크롤 허용 */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1.5px solid #c8e6f7;
+}
+
+/* 테이블 전체 */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+/* 헤더 행 */
+.stats-table thead tr {
+  background: linear-gradient(135deg, #edf7ff, #e8faf2);
+}
+
+.stats-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  color: #1a3a5c;
+  white-space: nowrap;
+  border-bottom: 1.5px solid #c8e6f7;
+}
+
+/* 가운데, 오른쪽 열은 가운데 정렬 */
+.stats-table th:nth-child(2),
+.stats-table th:nth-child(3),
+.stats-table td:nth-child(2),
+.stats-table td:nth-child(3) {
+  text-align: center;
+}
+
+/* 데이터 셀 */
+.stats-table td {
+  padding: 9px 12px;
+  color: #2c4a6e;
+  border-bottom: 1px solid #eaf3fb;
+}
+
+/* 짝수 행 배경 (줄무늬 효과) */
+.stats-table tbody tr:nth-child(even) {
+  background: #f7fbff;
+}
+
+/* 마지막 행 하단 테두리 제거 */
+.stats-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 완료 횟수가 1 이상인 행 강조 */
+.stats-table tbody tr.has-count td:first-child {
+  font-weight: 700;
+  color: #1a5c3a;
+}
+
+/* 완료 횟수 숫자 뱃지 */
+.count-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82d4, #2e9e6b);
+  color: white;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  min-width: 32px;
+}
+
+/* 완료 0회일 때 뱃지 색상 */
+.count-badge.zero {
+  background: #e2eaf2;
+  color: #8aa5bc;
+}
+
+/* 비율 게이지 바 컨테이너 */
+.bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* 게이지 바 배경 */
+.bar-bg {
+  flex: 1;
+  max-width: 60px;
+  height: 7px;
+  background: #dce8f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* 게이지 바 채워진 부분 */
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82d4, #2ecc82);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* 비율 텍스트 (예: 20%) */
+.bar-pct {
+  font-size: 0.75rem;
+  color: #5a7fa0;
+  min-width: 30px;
+  text-align: left;
+}
+
+/* 기록 초기화 버튼 */
+.btn-reset {
+  background: #fff0f0;
+  color: #c0392b;
+  border: 1.5px solid #f5b7b1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-reset:hover {
+  background: #fde8e8;
+}
+
+.btn-reset:active {
+  transform: scale(0.97);
+}
+
+/* ===========================
+   전설 업적 달성 전체화면 오버레이
+=========================== */
+
+/* 화면 전체를 덮는 반투명 검정 배경 */
+.legend-overlay {
+  position: fixed;
+  inset: 0; /* top/right/bottom/left 전부 0 */
+  background: rgba(5, 15, 30, 0.88);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 처음엔 숨겨져 있음 (JS에서 .active 클래스를 붙여 표시) */
+  opacity: 0;
+  pointer-events: none; /* 숨겨진 동안 클릭 차단 */
+  transition: opacity 0.5s ease;
+}
+
+/* .active 클래스가 붙으면 보임 + 클릭 허용 */
+.legend-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── 컨페티 ─── */
+
+/* 컨페티 조각들이 떨어지는 컨테이너 */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* 컨페티가 클릭을 막지 않도록 */
+}
+
+/* 컨페티 조각 하나 (JS로 동적 생성) */
+.confetti-piece {
+  position: absolute;
+  top: -20px; /* 화면 위에서 시작 */
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  /* 떨어지는 애니메이션 (duration, delay는 JS에서 랜덤 설정) */
+  animation: confettiFall linear forwards;
+}
+
+/* 컨페티가 아래로 떨어지며 회전하는 키프레임 */
+@keyframes confettiFall {
+  0%   { transform: translateY(0)   rotate(0deg)   scaleX(1); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg) scaleX(-1); opacity: 0; }
+}
+
+/* ─── 중앙 업적 카드 ─── */
+
+.legend-card {
+  position: relative;
+  z-index: 1; /* 컨페티 위에 표시 */
+  background: linear-gradient(160deg, #0d2a52 0%, #0e4a30 100%);
+  border: 2px solid rgba(255, 220, 50, 0.5);
+  border-radius: 28px;
+  padding: 40px 32px 36px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  box-shadow:
+    0 0 40px rgba(255, 215, 0, 0.35),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  /* 카드가 아래에서 튀어오르는 등장 애니메이션 */
+  animation: legendCardPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes legendCardPop {
+  from { transform: scale(0.5) translateY(60px); opacity: 0; }
+  to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+/* 왕관 이모지 — 빛나는 효과 */
+.legend-crown {
+  font-size: 3.8rem;
+  margin-bottom: 10px;
+  display: block;
+  /* 왕관이 위아래로 둥둥 떠다니는 효과 */
+  animation: crownFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.9));
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* "업적 달성!" 작은 라벨 */
+.legend-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffd700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  /* 글자가 반짝이는 효과 */
+  animation: glitter 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glitter {
+  from { opacity: 0.7; text-shadow: 0 0 6px #ffd700; }
+  to   { opacity: 1;   text-shadow: 0 0 18px #ffd700, 0 0 32px #ffe066; }
+}
+
+/* 업적 이름 큰 텍스트 */
+.legend-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 14px;
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgba(255, 220, 50, 0.5);
+}
+
+/* 업적 설명 */
+.legend-desc {
+  font-size: 0.95rem;
+  color: #a8d8c0;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* "계속하기" 닫기 버튼 */
+.legend-close-btn {
+  background: linear-gradient(135deg, #ffd700, #ff9500);
+  color: #1a1a00;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 14px 32px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);
+  width: auto;
+  display: inline-block;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.legend-close-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 215, 0, 0.7);
+}
+
+.legend-close-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===========================
+   안내문 (푸터)
+=========================== */
+
+.disclaimer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #7a9eb8;
+  padding: 8px 0 4px;
+  border-top: 1px solid #c8e6f7;
+}
+
+/* ===========================
+   반응형: 소형 모바일
+=========================== */
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.55rem;
+  }
+
+  .mission-text {
+    font-size: 1.1rem;
+  }
+
+  .count-number {
+    font-size: 3.2rem;
+  }
+
+  .btn {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .ach-icon {
+    font-size: 1.3rem;
+    width: 28px;
+  }
+
+  .ach-name {
+    font-size: 0.88rem;
+  }
+
+  .ach-desc {
+    font-size: 0.72rem;
+  }
+}

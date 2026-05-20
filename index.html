@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 모바일 화면에서도 잘 보이도록 viewport 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1분 운동 퀘스트</title>
+  <!-- 외부 스타일시트 연결 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 업적 해제 알림 (화면 상단에 잠깐 떴다 사라짐) -->
+  <div class="achievement-toast" id="achievement-toast"></div>
+
+  <!-- ===========================
+       전설 업적 달성 전체화면 연출
+       (20회 완료 시 표시)
+  =========================== -->
+  <div class="legend-overlay" id="legend-overlay">
+
+    <!-- 컨페티 조각들이 JS로 이 안에 추가됨 -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- 중앙 업적 카드 -->
+    <div class="legend-card">
+      <div class="legend-crown">👑</div>
+      <p class="legend-label">업적 달성!</p>
+      <h2 class="legend-name">🌟 전설의 퀘스터</h2>
+      <p class="legend-desc">미션을 20번 완료했어요!<br>당신은 진정한 운동 전설입니다!</p>
+      <!-- 닫기 버튼 -->
+      <button class="btn legend-close-btn" onclick="closeLegendOverlay()">
+        계속하기 🚀
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 전체 화면을 감싸는 컨테이너 -->
+  <div class="container">
+
+    <!-- 앱 헤더 -->
+    <header class="header">
+      <h1 class="title">🏃 1분 운동 퀘스트</h1>
+      <p class="subtitle">1분이면 충분해요! 지금 바로 시작해봐요.</p>
+    </header>
+
+    <!-- 완료 횟수 표시 카드 -->
+    <div class="card count-card">
+      <p class="count-label">오늘 완료한 미션</p>
+      <!-- 완료 횟수가 숫자로 표시되는 곳 (JavaScript에서 업데이트) -->
+      <p class="count-number" id="count">0</p>
+      <p class="count-unit">회</p>
+    </div>
+
+    <!-- 미션 표시 카드 -->
+    <div class="card mission-card">
+      <!-- 미션 내용이 여기에 표시됨 (JavaScript에서 업데이트) -->
+      <p class="mission-text" id="mission-text">
+        아래 버튼을 눌러 오늘의 미션을 확인하세요!
+      </p>
+    </div>
+
+    <!-- 버튼 영역 -->
+    <div class="button-group">
+      <!-- 랜덤 미션 뽑기 버튼 -->
+      <button class="btn btn-primary" id="btn-random" onclick="showRandomMission()">
+        🎲 랜덤 미션 뽑기
+      </button>
+
+      <!-- 미션 완료 버튼 (처음엔 숨겨져 있음) -->
+      <button class="btn btn-success" id="btn-complete" onclick="completeMission()" style="display: none;">
+        ✅ 미션 완료!
+      </button>
+    </div>
+
+    <!-- 완료 축하 메시지 (처음엔 숨겨져 있음) -->
+    <div class="celebrate" id="celebrate" style="display: none;">
+      🎉 잘 했어요! 건강한 습관 하나 쌓았어요!
+    </div>
+
+    <!-- ===========================
+         운동별 완료 횟수 표
+    =========================== -->
+    <div class="card stats-card">
+
+      <div class="stats-header">
+        <h2 class="stats-title">📊 운동별 기록</h2>
+        <!-- 전체 완료 횟수 요약 -->
+        <span class="stats-total" id="stats-total">총 0회</span>
+      </div>
+
+      <!-- 운동 기록 테이블 (JS로 채워짐) -->
+      <div class="table-wrap">
+        <table class="stats-table" id="stats-table">
+          <thead>
+            <tr>
+              <th>운동 미션</th>
+              <th>완료 횟수</th>
+              <th>비율</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 기록 초기화 버튼 -->
+      <button class="btn btn-reset" onclick="resetAllData()">
+        🗑️ 기록 전체 초기화
+      </button>
+
+    </div>
+
+    <!-- ===========================
+         업적 카드
+    =========================== -->
+    <div class="card achievement-card">
+
+      <!-- 업적 카드 헤더 (제목 + 달성 진행도) -->
+      <div class="achievement-header">
+        <h2 class="achievement-title">🏆 업적</h2>
+        <!-- 달성한 업적 수 / 전체 업적 수 -->
+        <span class="achievement-progress" id="achievement-progress">0 / 8</span>
+      </div>
+
+      <!-- 업적 목록 (JavaScript가 이 안에 업적 아이템들을 채움) -->
+      <ul class="achievement-list" id="achievement-list"></ul>
+
+    </div>
+
+    <!-- 안내문 -->
+    <footer class="disclaimer">
+      이 앱은 생활습관 참고용입니다.
+    </footer>
+
+  </div>
+
+  <!-- 외부 자바스크립트 연결 -->
+  <script src="script.js"></script>
+</body>
+</html>
